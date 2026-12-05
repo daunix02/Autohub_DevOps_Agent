@@ -1,0 +1,15 @@
+DAY1
+--
+Created Autohub Repo
+
+DAY2 
+---
+Target
+
+1. Python project configuration and dependency isolation.
+2. Read-only Docker operational collector.
+3. Official MCP server exposing controlled tools.
+4. FastAPI incident investigation endpoint.
+5. LangGraph investigation workflow.
+6. LLM-powered root-cause analysis and structured reports.
+7. Docker deployment alongside AutoHub.
