@@ -13,3 +13,107 @@ Target
 5. LangGraph investigation workflow.
 6. LLM-powered root-cause analysis and structured reports.
 7. Docker deployment alongside AutoHub.
+
+AutoHub Infra Agent — 6-day execution plan
+1 hour/day
+6 hours total
+Hands-on learning
+
+Weekly objective
+Complete the first part of Phase 1: Docker Infrastructure Inspection, and begin Phase 2: Container Log Collection.
+December 7 — Monday
+Day 1
+
+Docker collector: negative testing
+- Understand Docker exceptions.
+- Test nonexistent containers.
+- Test Docker daemon connection failures.
+- Verify error responses.
+Deliverable: Three passing tests covering success and failure scenarios.
+
+December 8 — Tuesday
+Day 2
+
+Improve Docker collector
+- Review Docker SDK response fields.
+- Improve structured output.
+- Add appropriate logging and error handling.
+- Review code quality and test coverage.
+Deliverable: A reliable, reusable container inspection module.
+
+December 9 — Wednesday
+Day 3
+
+Connect to Ubuntu Docker infrastructure
+- Understand Docker daemon connectivity.
+- Establish secure connectivity from Mac to Ubuntu VM.
+- Inspect the actual autohub-container.
+- Compare actual results with mocked test results.
+Deliverable: Verified inspection of the real AutoHub container.
+
+December 10 — Thursday
+Day 4
+
+Start Phase 2: Container Log Collection
+- Understand Docker container logs.
+- Learn the Docker SDK container.logs() method.
+- Build a log collector.
+- Retrieve recent logs.
+Deliverable: docker_log_collector.py.
+
+December 11 — Friday
+Day 5
+
+Log analysis and testing
+- Handle empty logs.
+- Handle missing containers.
+- Extract timestamps and log messages.
+- Write unit tests for log collection.
+Deliverable: Tested container log collection.
+
+December 12 — Saturday
+Day 6
+
+Integration, documentation and review
+- Verify container inspection and log collection.
+- Document architecture and tool usage.
+- Review test results.
+- Commit working code to GitHub.
+- Review what we learned and identify gaps.
+Deliverable: First working infrastructure investigation capability.
+
+Daily one-hour structure
+We'll use the same structure every day:
+Activity	Time
+Concept explanation	10 min
+Hands-on implementation	25 min
+Testing and troubleshooting	15 min
+Documentation and review	10 min
+Total	60 min
+
+Expected project progress by December 12
+Phase 1 — Infrastructure inspection
+1. Container status collection
+2. Docker exception handling
+3. Unit and integration testing
+Target: Complete
+
+Phase 2 — Log collection
+1. Container log retrieval
+2. Log processing and validation
+3. Unit testing
+Target: Initial implementation complete
+
+Not yet in scope: MCP, LangGraph, LLM integration, FastAPI and CI/CD. We'll introduce them when the underlying infrastructure tools are reliable.
+
+How we'll measure success
+By December 12, you should be able to explain and demonstrate:
+1. How Python communicates with Docker.
+2. How to retrieve container metadata programmatically.
+3. How to collect Docker logs.
+4. How unit tests and integration tests differ.
+5. How to handle Docker connectivity failures.
+6. How these tools will eventually become MCP tools for our AI agent.
+One important rule: A task is complete only when the code works, tests pass, and we've verified the result. We won't rush through the schedule just to finish six days.
+
+Our next session is December 7 — Day 1: Docker Collector Negative Testing.
