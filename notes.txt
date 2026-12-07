@@ -30,6 +30,10 @@ Docker collector: negative testing
 - Test Docker daemon connection failures.
 - Verify error responses.
 Deliverable: Three passing tests covering success and failure scenarios.
+Test	Simulated situation	What it verifies
+test_container_status	AutoHub container exists and is running	Agent can collect container details
+test_container_not_found	Container name is incorrect or container doesn't exist	Agent handles a missing container
+test_docker_daemon_unavailable	Docker service cannot be reached	Agent handles infrastructure connectivity failure
 
 December 8 — Tuesday
 Day 2

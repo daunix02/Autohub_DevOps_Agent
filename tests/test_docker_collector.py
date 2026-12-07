@@ -2,8 +2,7 @@
 from unittest.mock import patch, MagicMock
 
 from src.docker_collector import get_container_status
-
-
+import docker
 def test_container_status():
 
     # Arrange: create a simulated Docker container
@@ -28,3 +27,33 @@ def test_container_status():
     assert result["image"] == ["daunix02/autohub:1.0_28112026"]
 
     mock_client.containers.get.assert_called_once_with("autohub-container")
+
+
+def test_container_not_found():
+
+    mock_client = MagicMock()
+
+    mock_client.containers.get.side_effect = docker.errors.NotFound(
+        "Container not found"
+    )
+
+    with patch(
+        "src.docker_collector.docker.from_env",
+        return_value=mock_client
+    ):
+        result = get_container_status("missing-container")
+
+    assert result == {
+        "error": "Container 'missing-container' not found"
+    }
+    
+def test_docker_daemon_unavailable():
+    with patch(
+        "src.docker_collector.docker.from_env",
+        side_effect=docker.errors.DockerException(
+            "Docker daemon unavailable"
+        )
+    ):
+        result = get_container_status("autohub-container")
+
+    assert result == {"error": "Docker daemon unavailable"}
