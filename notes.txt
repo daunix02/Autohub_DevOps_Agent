@@ -45,6 +45,30 @@ Improve Docker collector
 - Review code quality and test coverage.
 Deliverable: A reliable, reusable container inspection module.
 
+# Day 2 — Docker Collector Logging
+
+## Work completed
+- Added Python logging to `docker_collector.py`.
+- Added INFO logging for successful container retrieval.
+- Added WARNING logging when a container is not found.
+- Added ERROR logging when Docker operations fail.
+- Started testing log messages using pytest's `caplog` fixture.
+
+## Key learnings
+- Difference between INFO, WARNING, and ERROR log levels.
+- Correct exception-handling and indentation in Python.
+- How to capture and assert log messages with pytest.
+- `caplog.set_level("INFO")` allows INFO messages to be captured.
+
+## Test scenarios
+1. Container status retrieved successfully.
+2. Container not found.
+3. Docker daemon unavailable.
+
+## Next step
+Verify all three logging assertions pass, then prepare secure connectivity to the Ubuntu VM's Docker environment.
+
+
 December 9 — Wednesday
 Day 3
 
