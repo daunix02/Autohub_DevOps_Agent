@@ -2,7 +2,34 @@
 from unittest.mock import patch, MagicMock
 
 from src.docker_collector import get_container_status
+from src.docker_collector import get_remote_container_metadata
 import docker
+from src.docker_collector import get_remote_container_status
+
+from unittest.mock import patch, MagicMock
+import json
+
+def test_remote_container_status():
+    mock_result = MagicMock()
+    mock_result.stdout = json.dumps({
+        "operation": "status",
+        "result": "running"
+    })
+    mock_result.stderr = ""
+
+    with patch(
+        "src.docker_collector.subprocess.run",
+        return_value=mock_result
+    ) as mock_ssh:
+
+        result = get_remote_container_status()
+
+    assert result["operation"] == "status"
+    assert result["result"] == "running"
+
+    mock_ssh.assert_called_once()
+
+
 def test_container_status(caplog):
 
     # Arrange: create a simulated Docker container
@@ -61,3 +88,23 @@ def test_docker_daemon_unavailable(caplog):
 
     assert result == {"error": "Docker daemon unavailable"}
     assert "Docker error while retrieving container autohub-container" in caplog.text
+
+def test_remote_container_metadata():
+    mock_result = MagicMock()
+    mock_result.stdout = json.dumps({
+        "operation": "metadata",
+        "result": '"daunix02/autohub:1.0_28112026"'
+    })
+    mock_result.stderr = ""
+
+    with patch(
+        "src.docker_collector.subprocess.run",
+        return_value=mock_result
+    ) as mock_ssh:
+
+        result = get_remote_container_metadata()
+
+    assert result["operation"] == "metadata"
+    assert result["result"] == '"daunix02/autohub:1.0_28112026"'
+
+    mock_ssh.assert_called_once()
