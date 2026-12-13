@@ -5,6 +5,7 @@ from src.docker_collector import get_container_status
 from src.docker_collector import get_remote_container_metadata
 import docker
 from src.docker_collector import get_remote_container_status
+from src.docker_collector import get_remote_container_logs
 
 from unittest.mock import patch, MagicMock
 import json
@@ -106,5 +107,23 @@ def test_remote_container_metadata():
 
     assert result["operation"] == "metadata"
     assert result["result"] == '"daunix02/autohub:1.0_28112026"'
+
+def test_remote_container_logs():
+    mock_result = MagicMock()
+    mock_result.stdout = json.dumps({
+        "operation": "logs",
+        "result": "AutoHub application started"
+    })
+    mock_result.stderr = ""
+
+    with patch(
+        "src.docker_collector.subprocess.run",
+        return_value=mock_result
+    ) as mock_ssh:
+
+        result = get_remote_container_logs()
+
+    assert result["operation"] == "logs"
+    assert result["result"] == "AutoHub application started"
 
     mock_ssh.assert_called_once()
