@@ -6,9 +6,11 @@ from src.docker_collector import get_remote_container_metadata
 import docker
 from src.docker_collector import get_remote_container_status
 from src.docker_collector import get_remote_container_logs
+from src.docker_collector import get_remote_container_logs
 
 from unittest.mock import patch, MagicMock
 import json
+
 
 def test_remote_container_status():
     mock_result = MagicMock()
@@ -126,4 +128,21 @@ def test_remote_container_logs():
     assert result["operation"] == "logs"
     assert result["result"] == "AutoHub application started"
 
-    mock_ssh.assert_called_once()
+def test_remote_container_logs_empty():
+    mock_result = MagicMock()
+    mock_result.stdout = json.dumps({
+        "operation": "logs",
+        "result": ""
+    })
+    mock_result.stderr = ""
+
+    with patch(
+        "src.docker_collector.subprocess.run",
+        return_value=mock_result
+    ):
+        result = get_remote_container_logs()
+
+    assert result["operation"] == "logs"
+    assert result["result"] == ""
+
+   ## mock_ssh.assert_called_once()

@@ -148,3 +148,5 @@ By December 12, you should be able to explain and demonstrate:
 One important rule: A task is complete only when the code works, tests pass, and we've verified the result. We won't rush through the schedule just to finish six days.
 
 Our next session is December 7 — Day 1: Docker Collector Negative Testing.
+Dec16:
+What this verifies: The remote helper can return valid JSON containing an empty log string, and the collector handles it correctly.
