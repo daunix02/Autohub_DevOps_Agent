@@ -150,3 +150,33 @@ One important rule: A task is complete only when the code works, tests pass, and
 Our next session is December 7 — Day 1: Docker Collector Negative Testing.
 Dec16:
 What this verifies: The remote helper can return valid JSON containing an empty log string, and the collector handles it correctly.
+ 
+ Dec17:
+ Implemented
+ Remote Docker log collection through SSH.
+
+Retrieved the latest 100 container log lines with timestamps.
+
+Parsed remote inspection output as structured JSON.
+
+Handled empty container logs.
+
+Handled SSH connection failures.
+
+Handled remote helper execution failures.
+
+Architecture Progress
+
+Mac Python collector → SSH → Ubuntu inspection helper → Docker CLI → JSON evidence.
+
+Next Steps
+
+Review and improve remote collector error handling.
+
+Test remote helper execution failure against the actual Ubuntu VM.
+
+Review the collector implementation and test coverage.
+
+Prepare the collector for MCP integration.
+
+Current status: Remote Docker status, metadata, and log collection are implemented and covered by passing unit tests.

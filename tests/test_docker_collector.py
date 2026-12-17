@@ -10,7 +10,7 @@ from src.docker_collector import get_remote_container_logs
 
 from unittest.mock import patch, MagicMock
 import json
-
+import subprocess
 
 def test_remote_container_status():
     mock_result = MagicMock()
@@ -144,5 +144,27 @@ def test_remote_container_logs_empty():
 
     assert result["operation"] == "logs"
     assert result["result"] == ""
+def test_remote_container_logs_ssh_failure():
+    with patch(
+        "src.docker_collector.subprocess.run",
+        side_effect=subprocess.CalledProcessError(
+            returncode=255,
+            cmd=["ssh"]
+        )
+    ):
+        result = get_remote_container_logs()
+
+    assert "error" in result
+
+def test_remote_container_logs_helper_failure():
+        with patch(
+        "src.docker_collector.subprocess.run",
+        side_effect=subprocess.CalledProcessError(
+            returncode=1,
+            cmd=["ssh"]
+        )
+    ):
+            result = get_remote_container_logs()
+
 
    ## mock_ssh.assert_called_once()
