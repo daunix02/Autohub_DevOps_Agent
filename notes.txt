@@ -180,3 +180,35 @@ Review the collector implementation and test coverage.
 Prepare the collector for MCP integration.
 
 Current status: Remote Docker status, metadata, and log collection are implemented and covered by passing unit tests.
+
+Dec 18:
+Completed
+- Refactored duplicated SSH execution logic into _run_remote_inspection().
+- Updated remote status, metadata, and logs functions to use the shared helper.
+- Added remote operation allowlist validation.
+- Preserved local Docker inspection functionality.
+- Verified unsupported operations are rejected without executing SSH commands.
+
+next is MCP Integration
+
+Dec 19:
+# AutoHub Infra Agent — Daily Learning Notes
+
+### Today's Learning: MCP Fundamentals
+
+- Understood the purpose of Model Context Protocol (MCP).
+- Learned what exposing tools means.
+- Understood the difference between MCP server, MCP client, AI agent, and Docker collector.
+- Learned how MCP connects AI applications to actual infrastructure tools.
+- Understood why MCP integration comes after building a reliable collector.
+
+### Architecture Flow
+
+AI Agent → MCP Client → MCP Server → Docker Collector → Ubuntu Docker Environment.
+
+### Key Takeaway
+
+MCP provides a standardised communication interface between AI applications and tools that perform real-world tasks.
+
+### Next Session
+Continue MCP SDK setup and build the MCP server using the existing Docker collector.

@@ -1,0 +1,6 @@
+#!/Users/datta/Desktop/PROJ/AUTO_HUB_FULL/Autohub_DevOps_Agent/.venv-mcp/bin/python
+import sys
+from idna.cli import main
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(main())

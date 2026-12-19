@@ -7,6 +7,7 @@ import docker
 from src.docker_collector import get_remote_container_status
 from src.docker_collector import get_remote_container_logs
 from src.docker_collector import get_remote_container_logs
+from src.docker_collector import _run_remote_inspection
 
 from unittest.mock import patch, MagicMock
 import json
@@ -166,5 +167,13 @@ def test_remote_container_logs_helper_failure():
     ):
             result = get_remote_container_logs()
 
+def test_remote_inspection_rejects_unsupported_operation():
+    with patch(
+        "src.docker_collector.subprocess.run"
+    ) as mock_ssh:
+        result = _run_remote_inspection("restart")
+
+    assert result == {"error": "Unsupported remote operation"}
+    mock_ssh.assert_not_called()
 
    ## mock_ssh.assert_called_once()
